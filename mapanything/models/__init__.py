@@ -165,6 +165,10 @@ MODEL_CONFIGS = {
         "module": "mapanything.models.external.dust3r",
         "class_name": "DUSt3RBAWrapper",
     },
+    "loopmap": {
+        "module": "mapanything.models.external.loopmap",
+        "class_name": "LoopMapWrapper",
+    },
     "mast3r": {
         "module": "mapanything.models.external.mast3r",
         "class_name": "MASt3RSGAWrapper",

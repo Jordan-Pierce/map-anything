@@ -43,6 +43,7 @@ dust3r = [
     "croco @ git+https://github.com/naver/croco.git@croco_module#egg=croco",
     "dust3r @ git+https://github.com/naver/dust3r.git@dust3r_setup#egg=dust3r",
 ]
+loopmap = ["loopmap @ git+https://github.com/facebookresearch/loopmap.git@main#egg=loopmap"]
 mast3r = ["mast3r @ git+https://github.com/Nik-V9/mast3r.git@main#egg=mast3r"]
 must3r = ["must3r @ git+https://github.com/naver/must3r.git@main#egg=must3r"]
 pi3 = ["pi3 @ git+https://github.com/yyfz/Pi3.git@main#egg=pi3"]
@@ -63,6 +64,7 @@ all = [
     "mapanything[dev]",
     "mapanything[dust3r]",
     "mapanything[gradio]",
+    "mapanything[loopmap]",
     "mapanything[mast3r]",
     "mapanything[must3r]",
     "mapanything[pi3]",

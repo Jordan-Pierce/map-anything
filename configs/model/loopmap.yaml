@@ -1,0 +1,16 @@
+# String for model factory
+model_str: "loopmap"
+# Model config
+model_config:
+  name: "loopmap"
+  # Hugging Face repo id (gated; run `hf auth login`) or local .safetensors path
+  checkpoint: "facebook/loopmap"
+  # Adaptive stopping: at most max_steps loop iterations, stop once the latent-token RMSE < cutoff
+  max_steps: 32
+  cutoff: 0.2
+# Image Normalization Type
+data_norm_type: "identity"
+# LoopMap checkpoint is already loaded in the inference wrapper
+pretrained: null
+# Torch hub force reload
+torch_hub_force_reload: false

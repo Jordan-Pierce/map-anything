@@ -405,6 +405,7 @@ The MapAnything codebase is **modular** — different 3D reconstruction models c
 | `modular_dust3r` | ModularDUSt3R | 512 | `dust3r` | (base) |
 | `vggt` | VGGT 1B | 518 | `identity` | (base) |
 | `vggt_omega` | VGGT-Omega 1B | 512 | `identity` | `vggt-omega` |
+| `loopmap` | LoopMap (looped VGGT-Omega) | 512 | `identity` | `loopmap` |
 | `dust3r` | DUSt3R + Global BA | 512 | `dust3r` | `dust3r` |
 | `mast3r` | MASt3R + SGA | 512 | `dust3r` | `mast3r` |
 | `moge` | MoGe | 518 | `identity` | (base) |
@@ -429,6 +430,7 @@ pip install -e ".[pow3r]"            # Pow3R
 pip install -e ".[anycalib]"         # AnyCalib
 pip install -e ".[must3r]"           # MUSt3R
 pip install -e ".[vggt-omega]"       # VGGT-Omega
+pip install -e ".[loopmap]"          # LoopMap (gated weights: run `hf auth login`)
 pip install -e ".[depth-anything-3]" # Depth Anything 3
 
 # Or install all external model dependencies
@@ -449,6 +451,7 @@ model = init_model_from_config("vggt", device="cuda")
 
 # Other examples:
 # model = init_model_from_config("vggt_omega", device="cuda")
+# model = init_model_from_config("loopmap", device="cuda")
 # model = init_model_from_config("pi3x", device="cuda")
 # model = init_model_from_config("da3_nested", device="cuda")
 # Note: For MUSt3R and VGGT-Omega, the values in configs/machine/default.yaml need to be populated to enable checkpoint loading
@@ -463,8 +466,8 @@ from mapanything.models import model_factory, get_available_models
 # List all available models
 print(get_available_models())
 # ['mapanything', 'mapanything_ablations', 'modular_dust3r', 'anycalib',
-#  'da3', 'dust3r', 'mast3r', 'moge', 'must3r', 'pi3', 'pi3x', 'pow3r',
-#  'pow3r_ba', 'vggt', 'vggt_omega']
+#  'da3', 'dust3r', 'loopmap', 'mast3r', 'moge', 'must3r', 'pi3', 'pi3x',
+#  'pow3r', 'pow3r_ba', 'vggt', 'vggt_omega']
 
 # Initialize external model
 # Requires passing in additional model config arguments as kwargs
@@ -527,12 +530,12 @@ Different models have different input requirements:
 
 **Resolution - Longest Side**:
 - 518px: MapAnything, VGGT, MoGe, Pi3, Pi3X
-- 512px: VGGT-Omega, DUSt3R, MASt3R, MUSt3R, Pow3R
+- 512px: VGGT-Omega, LoopMap, DUSt3R, MASt3R, MUSt3R, Pow3R
 - 504px: Depth Anything 3
 
 **Data Normalization (`data_norm_type`)**:
 - `dinov2`: MapAnything, Depth Anything 3
-- `identity`: VGGT, VGGT-Omega, MoGe, Pi3, Pi3X
+- `identity`: VGGT, VGGT-Omega, LoopMap, MoGe, Pi3, Pi3X
 - `dust3r`: DUSt3R, MASt3R, MUSt3R, Pow3R
 
 For training and fine-tuning external models, see the [Training README](train.md) for detailed instructions.
